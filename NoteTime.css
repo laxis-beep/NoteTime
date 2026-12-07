@@ -1,0 +1,100 @@
+:root{
+  --orange:#ff7a00; --orange-d:#e56d00; --orange-l:#fff1e3;
+  --white:#fff; --bg:#fffaf5; --text:#2b2b2b; --muted:#8a8a8a; --border:#f0e2d3;
+  --shadow:0 6px 24px rgba(255,122,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+
+/* Navbar: الشعار على اليسار */
+.navbar{direction:ltr;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;background:var(--white);border-bottom:2px solid var(--orange);box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.logo{font-size:1.7rem;font-weight:800;color:var(--orange);text-decoration:none;letter-spacing:.5px}
+.nav-links{display:flex;align-items:center;gap:18px;direction:rtl}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;transition:.2s}
+.nav-links a:hover{color:var(--orange)}
+
+.container{width:100%;max-width:960px;margin:0 auto;padding:24px 16px;flex:1}
+.hero{text-align:center;margin:18px 0 26px}
+.hero h1{font-size:2rem}
+.hero h1 span{color:var(--orange)}
+.hero p{color:var(--muted);margin-top:6px}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.editor{display:flex;flex-direction:column;gap:12px;margin-bottom:34px;scroll-margin-top:90px}
+input[type=text],input[type=search],textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;
+  font:inherit;background:var(--white);outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-l)}
+textarea{resize:vertical;min-height:110px}
+#title{font-weight:700;font-size:1.1rem}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.spacer{flex:1}
+.btn,.btn-outline,.btn-ghost{font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer;transition:.2s;border:1.5px solid var(--orange);display:inline-block}
+.btn{background:var(--orange);color:#fff}
+.btn:hover{background:var(--orange-d)}
+.btn-outline{background:var(--white);color:var(--orange)}
+.btn-outline:hover{background:var(--orange-l)}
+.btn-ghost{background:none;border-color:var(--border);color:var(--muted)}
+.recording{background:#e53935!important;color:#fff!important;border-color:#e53935!important;animation:pulse 1s infinite}
+.rec-time{color:#e53935;font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes pulse{50%{opacity:.7}}
+
+.preview{display:flex;flex-wrap:wrap;gap:10px}
+.thumb{position:relative;width:90px;height:90px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button,.audio-wrap button{position:absolute;top:4px;left:4px;width:22px;height:22px;border:none;border-radius:50%;
+  background:rgba(0,0,0,.65);color:#fff;cursor:pointer;line-height:22px}
+.audio-wrap{position:relative;padding:6px 6px 6px 34px;background:var(--orange-l);border-radius:12px}
+.audio-wrap button{top:50%;transform:translateY(-50%)}
+.audio-wrap audio{height:36px;max-width:260px}
+
+.notes-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.notes-head h2{color:var(--orange)}
+.notes-head input{max-width:240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.note{background:var(--white);border:1px solid var(--border);border-top:5px solid var(--orange);border-radius:16px;padding:16px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.note h3{font-size:1.1rem}
+.note p{white-space:pre-wrap;word-break:break-word;color:#444}
+.note .imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.note .imgs img{width:100%;height:100px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.note audio{width:100%}
+.note-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:var(--muted);font-size:.8rem}
+.note-foot button{background:none;border:none;cursor:pointer;font-size:1rem;margin-inline-start:6px}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+.footer{text-align:center;padding:18px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);background:var(--white)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--text);color:#fff;padding:12px 22px;
+  border-radius:30px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
+.lightbox img{max-width:92%;max-height:92%;border-radius:12px}
+
+@media(max-width:600px){
+  .navbar{padding:12px 14px;flex-wrap:wrap;gap:8px}
+  .nav-links{gap:10px;font-size:.9rem}
+  .hero h1{font-size:1.5rem}
+  .btn,.btn-outline{padding:9px 13px}
+}
+
+/* ===== الوضع الليلي ===== */
+[data-theme="dark"]{
+  --white:#1e1e1e; --bg:#121212; --text:#f2f2f2; --muted:#9a9a9a; --border:#333;
+  --orange-l:#3a2410; --shadow:0 6px 24px rgba(0,0,0,.45);
+}
+[data-theme="dark"] .navbar{box-shadow:0 2px 12px rgba(0,0,0,.5)}
+[data-theme="dark"] .note p{color:#d6d6d6}
+[data-theme="dark"] .toast{background:var(--orange);color:#fff}
+body,.navbar,.card,.note,.footer,input,textarea{transition:background-color .3s,color .3s,border-color .3s}
+
+/* ===== اللغات ===== */
+.hero h1 span{color:inherit}
+.hero h1 .accent{color:var(--orange)}
+html[dir="ltr"] .nav-links{direction:ltr}
+.lang-select{font:inherit;font-weight:600;padding:8px 10px;border:1.5px solid var(--orange);border-radius:12px;
+  background:var(--white);color:var(--text);cursor:pointer;outline:none;max-width:130px}
+.lang-select:focus{box-shadow:0 0 0 3px var(--orange-l)}
+@media(max-width:600px){.nav-links{flex-wrap:wrap;justify-content:flex-end}}

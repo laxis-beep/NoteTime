@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff7a00">
+<title>NoteTime</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="NoteTime.css">
+<link rel="icon" href="NoteTimeLogo.jpg">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="#" class="logo">NoteTime</a>
+  <div class="nav-links">
+    <a href="#editor" data-i18n="newNote"></a>
+    <a href="#notes" data-i18n="myNotes"></a>
+    <select id="langSelect" class="lang-select" aria-label="Language"></select>
+    <button id="themeBtn" class="btn-outline" type="button">🌙</button>
+    <button id="notifBtn" class="btn-outline" type="button"></button>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="hero">
+    <h1><span data-i18n="hero1"></span> <span class="accent" data-i18n="hero2"></span></h1>
+    <p data-i18n="heroSub"></p>
+  </section>
+
+  <section id="editor" class="card editor">
+    <input id="title" type="text" data-i18n-ph="titlePh" maxlength="80">
+    <textarea id="text" rows="5" data-i18n-ph="textPh"></textarea>
+
+    <div id="preview" class="preview"></div>
+
+    <div class="toolbar">
+      <label id="imgLabel" class="btn-outline" for="imgInput"></label>
+      <input id="imgInput" type="file" accept="image/*" multiple hidden>
+      <button id="recBtn" class="btn-outline" type="button"></button>
+      <span id="recTime" class="rec-time" hidden>00:00</span>
+      <span class="spacer"></span>
+      <button id="cancelBtn" class="btn-ghost" type="button" data-i18n="cancelEdit" hidden></button>
+      <button id="saveBtn" class="btn" type="button"></button>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="notes-head">
+      <h2 data-i18n="myNotes"></h2>
+      <input id="search" type="search">
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" data-i18n="empty" hidden></p>
+  </section>
+</main>
+
+<footer class="footer">NoteTime © 2026</footer>
+<div id="toast" class="toast"></div>
+
+<script src="quotes.js"></script>
+<script src="lang.js"></script>
+<script src="NoteTime.js"></script>
+</body>
+</html>
